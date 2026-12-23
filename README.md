@@ -21,7 +21,7 @@ The 40 metros are those with the most housing units in 2000, using July 2023 met
 
 | Data | Source |
 |---|---|
-| Housing units in 2000 and 2010, developed land, tract boundaries | HHUUD10, Markley et al. (2022), https://osf.io/fzv5e/ |
+| Housing units in 2000 and 2010, developed land, tract boundaries | HHUUD10, Markley et al. (2022), https://doi.org/10.1038/s41597-022-01184-x (data: https://osf.io/fzv5e/) |
 | Housing units and population in 2020 | 2020 Census redistricting files (PL 94-171). Block counts are summed to 2010 tracts. |
 | Land area | Census Gazetteer files, 2010 for tracts and 2023 for metros |
 | Metro definitions | Census Bureau delineation file, July 2023 |
@@ -42,3 +42,7 @@ The website runs without this step. To rebuild `data/`, download the HHUUD10 geo
     python code/build_metros.py HHUUD10.gdb cache 12420   # or one metro, by its Census (CBSA) code
 
 To see the site on your own computer, run `python -m http.server` in this folder and open http://localhost:8000. Opening `index.html` by double-clicking will not work, because browsers block pages opened that way from loading the data files.
+
+## Replication data
+
+The data for the paper is on Yale Dataverse: https://doi.org/10.60600/YU/WSDXCZ

@@ -13,7 +13,7 @@ html,body{background:#fff !important}
 body{margin:0;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
 sup{font-size:.65em;line-height:0}
 main{max-width:1500px;margin:0 auto;padding:48px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) max(var(--bar) + 16px,268px);grid-template-rows:auto auto 1fr;column-gap:32px}
-header{grid-column:1/-1;margin-bottom:14px}
+header{grid-column:1/-1;margin-bottom:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 section{grid-row:2/4}
 h1{font-size:23px;line-height:1.2;margin:0}
 button{font:inherit;color:var(--ink);background:#fff;border:1px solid #8a8a8a;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -44,6 +44,17 @@ aside{grid-column:2;padding-top:20px;font-size:13px}
 #chip[hidden]{display:none}
 .key{display:grid;grid-template-columns:28px 1fr;gap:8px 10px;align-items:center;font-size:12.5px}
 .key i{height:12px}
+#about{position:relative;flex:none;width:17px;height:17px;margin-top:4.5px;border-radius:50%;border-color:#767676;color:#5c5c5c}
+#about::after{content:"";position:absolute;inset:-12px}
+#about svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:6px;padding:24px;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h3{font-size:14px;margin:18px 0 6px}
+dialog p{margin:0}
+dialog ul{margin:0;padding-left:18px}
+dialog li{margin:4px 0}
+dialog a{color:inherit;text-underline-offset:2px}
+#close{float:right;width:32px;height:32px;margin:-8px -10px 0 8px;border:0;font-size:22px;line-height:1}
 table{width:max(var(--bar) + 16px,268px);margin-top:24px;border-collapse:collapse;white-space:nowrap;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums}
 td,th{padding:3px 0;text-align:left;vertical-align:top;font-weight:400}
 th{font-weight:600}
@@ -56,7 +67,7 @@ tr>:last-child{text-align:right;padding-left:6px}
 </head>
 <body>
 <main>
-  <header><h1 id="name"></h1></header>
+  <header><h1 id="name"></h1><button id="about" aria-label="About these maps"><svg viewBox="0 0 14 14"><path d="M7 6.4v4.4M7 3.2v.01"/></svg></button></header>
   <div id="pick"><select id="metro" aria-label="Metro"></select><select id="panel" aria-label="Map"></select></div>
   <section>
     <div id="map"><canvas id="c" role="img" tabindex="0"></canvas><div id="names" aria-hidden="true"></div>
@@ -71,6 +82,22 @@ tr>:last-child{text-align:right;padding-left:6px}
     <table id="stats"></table>
   </aside>
 </main>
+<dialog id="info" aria-label="About these maps">
+  <button id="close" aria-label="Close">×</button>
+  <p>These maps are meant to show the geography of new housing construction in the 40 largest U.S. metro areas between 2000 and 2020. Supplementary material for Tajrian Khan, “The Geography of New Housing in American Cities” (2026).</p>
+  <h3>Maps</h3>
+  <ul>
+    <li><b>Housing density, 2000:</b> housing units per square kilometer of land in each census tract.</li>
+    <li><b>New housing, 2000–10:</b> net change in housing units per square kilometer of land that was developed in 2001.</li>
+    <li><b>New housing, 2010–20:</b> net change in housing units per square kilometer of land that was developed in 2011.</li>
+  </ul>
+  <h3>Sources</h3>
+  <ul>
+    <li>Housing units in 2000 and 2010, developed land and tract boundaries: <a href="https://doi.org/10.1038/s41597-022-01184-x" target="_blank" rel="noopener">Markley et al. (2022)</a></li>
+    <li>Housing units and population in 2020: 2020 Census</li>
+    <li>Metro areas, city limits, land area and water: U.S. Census Bureau</li>
+  </ul>
+</dialog>
 <script>
 {
 // The same color scales and the same distance scale for every metro
@@ -229,10 +256,13 @@ canvas.addEventListener("pointermove", e => {
   fingers.set(e.pointerId, e);
 });
 for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, e => fingers.delete(e.pointerId));
+$("about").onclick = () => $("info").showModal(); $("close").onclick = () => $("info").close();
+$("info").onclick = e => { if (e.target !== $("info")) return;  // a click outside the box closes it
+  const r = $("info").getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("info").close(); };
 $("in").onclick = () => zoom(2); $("out").onclick = () => zoom(0.5);
 PANELS.forEach((p, i) => $("panel").add(new Option(p.title, i)));
 $("panel").onchange = e => show(+e.target.value);
-addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return;  // arrow keys there change the menu
+addEventListener("keydown", e => { if (e.target.tagName === "SELECT" || $("info").open) return;  // arrow keys there change the menu
   if (e.key === "ArrowLeft") show(panel - 1); if (e.key === "ArrowRight") show(panel + 1); });
 
 const size = new ResizeObserver(() => { const w = canvas.clientWidth;
