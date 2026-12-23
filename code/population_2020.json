@@ -1,0 +1,1550 @@
+{
+"12060": {
+"title": "Atlanta–Sandy Springs–Roswell, GA",
+"pop": 6104803,
+"km2": 22755,
+"cities": [
+[
+"Atlanta, GA",
+498715
+],
+[
+"Sandy Springs, GA",
+108080
+],
+[
+"South Fulton, GA",
+107436
+],
+[
+"Roswell, GA",
+92833
+],
+[
+"Johns Creek, GA",
+82453
+],
+[
+"Alpharetta, GA",
+65818
+],
+[
+"Marietta, GA",
+60972
+],
+[
+"Stonecrest, GA",
+59194
+]
+]
+},
+"12420": {
+"title": "Austin–Round Rock–San Marcos, TX",
+"pop": 2283371,
+"km2": 10929,
+"cities": [
+[
+"Austin, TX",
+961855
+],
+[
+"Round Rock, TX",
+119468
+],
+[
+"Cedar Park, TX",
+77595
+],
+[
+"San Marcos, TX",
+67553
+],
+[
+"Georgetown, TX",
+67176
+],
+[
+"Pflugerville, TX",
+65191
+],
+[
+"Leander, TX",
+59202
+],
+[
+"Kyle, TX",
+45697
+]
+]
+},
+"12580": {
+"title": "Baltimore–Columbia–Towson, MD",
+"pop": 2844510,
+"km2": 6738,
+"cities": [
+[
+"Baltimore, MD",
+585708
+],
+[
+"Columbia, MD",
+104681
+],
+[
+"Towson, MD",
+59553
+],
+[
+"Annapolis, MD",
+40812
+],
+[
+"Westminster, MD",
+20126
+],
+[
+"Aberdeen, MD",
+16254
+],
+[
+"Havre de Grace, MD",
+14807
+],
+[
+"Bel Air, MD",
+10661
+]
+]
+},
+"14460": {
+"title": "Boston–Cambridge–Newton, MA–NH",
+"pop": 4941632,
+"km2": 9029,
+"cities": [
+[
+"Boston, MA",
+675647
+],
+[
+"Cambridge, MA",
+118403
+],
+[
+"Lowell, MA",
+115554
+],
+[
+"Brockton, MA",
+105643
+],
+[
+"Quincy, MA",
+101636
+],
+[
+"Lynn, MA",
+101253
+],
+[
+"Lawrence, MA",
+89143
+],
+[
+"Newton, MA",
+88923
+]
+]
+},
+"15380": {
+"title": "Buffalo–Cheektowaga, NY",
+"pop": 1166902,
+"km2": 4054,
+"cities": [
+[
+"Buffalo, NY",
+278349
+],
+[
+"Cheektowaga, NY",
+89877
+],
+[
+"Niagara Falls, NY",
+48671
+],
+[
+"North Tonawanda, NY",
+30496
+],
+[
+"Lockport, NY",
+20876
+],
+[
+"Lackawanna, NY",
+19949
+],
+[
+"Kenmore, NY",
+15205
+],
+[
+"Depew, NY",
+15178
+]
+]
+},
+"16740": {
+"title": "Charlotte–Concord–Gastonia, NC–SC",
+"pop": 2660329,
+"km2": 14498,
+"cities": [
+[
+"Charlotte, NC",
+874579
+],
+[
+"Concord, NC",
+105240
+],
+[
+"Gastonia, NC",
+80411
+],
+[
+"Rock Hill, SC",
+74372
+],
+[
+"Huntersville, NC",
+61376
+],
+[
+"Kannapolis, NC",
+53114
+],
+[
+"Mooresville, NC",
+50193
+],
+[
+"Indian Trail, NC",
+39997
+]
+]
+},
+"16980": {
+"title": "Chicago–Naperville–Elgin, IL–IN",
+"pop": 9449351,
+"km2": 17931,
+"cities": [
+[
+"Chicago, IL",
+2746388
+],
+[
+"Aurora, IL",
+180542
+],
+[
+"Joliet, IL",
+150362
+],
+[
+"Naperville, IL",
+149540
+],
+[
+"Elgin, IL",
+114797
+],
+[
+"Waukegan, IL",
+89321
+],
+[
+"Cicero, IL",
+85268
+],
+[
+"Schaumburg, IL",
+78723
+]
+]
+},
+"17140": {
+"title": "Cincinnati, OH–KY–IN",
+"pop": 2249797,
+"km2": 11358,
+"cities": [
+[
+"Cincinnati, OH",
+309317
+],
+[
+"Hamilton, OH",
+63399
+],
+[
+"Middletown, OH",
+50987
+],
+[
+"Fairfield, OH",
+44907
+],
+[
+"Covington, KY",
+40961
+],
+[
+"Mason, OH",
+34792
+],
+[
+"Florence, KY",
+31946
+],
+[
+"Independence, KY",
+28676
+]
+]
+},
+"17410": {
+"title": "Cleveland, OH",
+"pop": 2185825,
+"km2": 6997,
+"cities": [
+[
+"Cleveland, OH",
+372624
+],
+[
+"Parma, OH",
+81146
+],
+[
+"Lorain, OH",
+65211
+],
+[
+"Elyria, OH",
+52656
+],
+[
+"Lakewood, OH",
+50942
+],
+[
+"Euclid, OH",
+49692
+],
+[
+"Mentor, OH",
+47450
+],
+[
+"Strongsville, OH",
+46491
+]
+]
+},
+"18140": {
+"title": "Columbus, OH",
+"pop": 2138926,
+"km2": 12425,
+"cities": [
+[
+"Columbus, OH",
+905748
+],
+[
+"Newark, OH",
+49934
+],
+[
+"Dublin, OH",
+49328
+],
+[
+"Delaware, OH",
+41302
+],
+[
+"Grove City, OH",
+41252
+],
+[
+"Reynoldsburg, OH",
+41076
+],
+[
+"Lancaster, OH",
+40552
+],
+[
+"Westerville, OH",
+39190
+]
+]
+},
+"19100": {
+"title": "Dallas–Fort Worth–Arlington, TX",
+"pop": 7637387,
+"km2": 22470,
+"cities": [
+[
+"Dallas, TX",
+1304379
+],
+[
+"Fort Worth, TX",
+918915
+],
+[
+"Arlington, TX",
+394266
+],
+[
+"Plano, TX",
+285494
+],
+[
+"Irving, TX",
+256684
+],
+[
+"Garland, TX",
+246018
+],
+[
+"Frisco, TX",
+200509
+],
+[
+"Grand Prairie, TX",
+196100
+]
+]
+},
+"19740": {
+"title": "Denver–Aurora–Centennial, CO",
+"pop": 2963821,
+"km2": 21612,
+"cities": [
+[
+"Denver, CO",
+715522
+],
+[
+"Aurora, CO",
+386261
+],
+[
+"Lakewood, CO",
+155984
+],
+[
+"Thornton, CO",
+141867
+],
+[
+"Arvada, CO",
+124402
+],
+[
+"Westminster, CO",
+116317
+],
+[
+"Centennial, CO",
+108418
+],
+[
+"Broomfield, CO",
+74112
+]
+]
+},
+"19820": {
+"title": "Detroit–Warren–Dearborn, MI",
+"pop": 4392041,
+"km2": 10081,
+"cities": [
+[
+"Detroit, MI",
+639111
+],
+[
+"Warren, MI",
+139387
+],
+[
+"Sterling Heights, MI",
+134346
+],
+[
+"Dearborn, MI",
+109976
+],
+[
+"Livonia, MI",
+95535
+],
+[
+"Troy, MI",
+87294
+],
+[
+"Westland, MI",
+85420
+],
+[
+"Farmington Hills, MI",
+83986
+]
+]
+},
+"26420": {
+"title": "Houston–Pasadena–The Woodlands, TX",
+"pop": 7149642,
+"km2": 22890,
+"cities": [
+[
+"Houston, TX",
+2304580
+],
+[
+"Pasadena, TX",
+151950
+],
+[
+"Pearland, TX",
+125828
+],
+[
+"The Woodlands, TX",
+114436
+],
+[
+"League City, TX",
+114392
+],
+[
+"Sugar Land, TX",
+111026
+],
+[
+"Conroe, TX",
+89956
+],
+[
+"Baytown, TX",
+83701
+]
+]
+},
+"26900": {
+"title": "Indianapolis–Carmel–Greenwood, IN",
+"pop": 2089673,
+"km2": 10583,
+"cities": [
+[
+"Indianapolis, IN",
+887642
+],
+[
+"Carmel, IN",
+99757
+],
+[
+"Fishers, IN",
+98977
+],
+[
+"Noblesville, IN",
+69604
+],
+[
+"Greenwood, IN",
+63830
+],
+[
+"Anderson, IN",
+54788
+],
+[
+"Lawrence, IN",
+49370
+],
+[
+"Westfield, IN",
+46410
+]
+]
+},
+"28140": {
+"title": "Kansas City, MO–KS",
+"pop": 2192035,
+"km2": 18794,
+"cities": [
+[
+"Kansas City, MO",
+508090
+],
+[
+"Overland Park, KS",
+197238
+],
+[
+"Kansas City, KS",
+156607
+],
+[
+"Olathe, KS",
+141290
+],
+[
+"Independence, MO",
+123011
+],
+[
+"Lee’s Summit, MO",
+101108
+],
+[
+"Shawnee, KS",
+67311
+],
+[
+"Blue Springs, MO",
+58603
+]
+]
+},
+"29820": {
+"title": "Las Vegas–Henderson–North Las Vegas, NV",
+"pop": 2265461,
+"km2": 20439,
+"cities": [
+[
+"Las Vegas, NV",
+641903
+],
+[
+"Henderson, NV",
+317610
+],
+[
+"North Las Vegas, NV",
+262527
+],
+[
+"Mesquite, NV",
+20471
+],
+[
+"Boulder City, NV",
+14885
+]
+]
+},
+"31080": {
+"title": "Los Angeles–Long Beach–Anaheim, CA",
+"pop": 13200998,
+"km2": 12569,
+"cities": [
+[
+"Los Angeles, CA",
+3898747
+],
+[
+"Long Beach, CA",
+466742
+],
+[
+"Anaheim, CA",
+346824
+],
+[
+"Santa Ana, CA",
+310227
+],
+[
+"Irvine, CA",
+307670
+],
+[
+"Santa Clarita, CA",
+228673
+],
+[
+"Huntington Beach, CA",
+198711
+],
+[
+"Glendale, CA",
+196543
+]
+]
+},
+"33100": {
+"title": "Miami–Fort Lauderdale–West Palm Beach, FL",
+"pop": 6138333,
+"km2": 13124,
+"cities": [
+[
+"Miami, FL",
+442241
+],
+[
+"Hialeah, FL",
+223109
+],
+[
+"Fort Lauderdale, FL",
+182760
+],
+[
+"Pembroke Pines, FL",
+171178
+],
+[
+"Hollywood, FL",
+153067
+],
+[
+"Miramar, FL",
+134721
+],
+[
+"Coral Springs, FL",
+134394
+],
+[
+"West Palm Beach, FL",
+117415
+]
+]
+},
+"33340": {
+"title": "Milwaukee–Waukesha, WI",
+"pop": 1574731,
+"km2": 3768,
+"cities": [
+[
+"Milwaukee, WI",
+577222
+],
+[
+"Waukesha, WI",
+71158
+],
+[
+"West Allis, WI",
+60325
+],
+[
+"Wauwatosa, WI",
+48387
+],
+[
+"Brookfield, WI",
+41464
+],
+[
+"New Berlin, WI",
+40451
+],
+[
+"Menomonee Falls, WI",
+38527
+],
+[
+"Greenfield, WI",
+37803
+]
+]
+},
+"33460": {
+"title": "Minneapolis–St. Paul–Bloomington, MN–WI",
+"pop": 3690261,
+"km2": 18253,
+"cities": [
+[
+"Minneapolis, MN",
+429954
+],
+[
+"St. Paul, MN",
+311527
+],
+[
+"Bloomington, MN",
+89987
+],
+[
+"Brooklyn Park, MN",
+86478
+],
+[
+"Plymouth, MN",
+81026
+],
+[
+"Woodbury, MN",
+75102
+],
+[
+"Maple Grove, MN",
+70253
+],
+[
+"Blaine, MN",
+70222
+]
+]
+},
+"34980": {
+"title": "Nashville-Davidson–Murfreesboro–Franklin, TN",
+"pop": 2014444,
+"km2": 16322,
+"cities": [
+[
+"Nashville, TN",
+689447
+],
+[
+"Murfreesboro, TN",
+152769
+],
+[
+"Franklin, TN",
+83454
+],
+[
+"Hendersonville, TN",
+61753
+],
+[
+"Smyrna, TN",
+53070
+],
+[
+"Spring Hill, TN",
+50005
+],
+[
+"Brentwood, TN",
+45373
+],
+[
+"Gallatin, TN",
+44431
+]
+]
+},
+"35620": {
+"title": "New York–Newark–Jersey City, NY–NJ",
+"pop": 20081935,
+"km2": 15901,
+"cities": [
+[
+"New York, NY",
+8804190
+],
+[
+"Newark, NJ",
+311549
+],
+[
+"Jersey City, NJ",
+292449
+],
+[
+"Yonkers, NY",
+211569
+],
+[
+"Paterson, NJ",
+159732
+],
+[
+"Elizabeth, NJ",
+137298
+],
+[
+"Clifton, NJ",
+90296
+],
+[
+"New Rochelle, NY",
+79726
+]
+]
+},
+"36740": {
+"title": "Orlando–Kissimmee–Sanford, FL",
+"pop": 2673376,
+"km2": 9044,
+"cities": [
+[
+"Orlando, FL",
+307573
+],
+[
+"Kissimmee, FL",
+79226
+],
+[
+"Sanford, FL",
+61051
+],
+[
+"St. Cloud, FL",
+58964
+],
+[
+"Apopka, FL",
+54873
+],
+[
+"Ocoee, FL",
+47295
+],
+[
+"Winter Garden, FL",
+46964
+],
+[
+"Altamonte Springs, FL",
+46231
+]
+]
+},
+"37980": {
+"title": "Philadelphia–Camden–Wilmington, PA–NJ–DE–MD",
+"pop": 6245051,
+"km2": 11922,
+"cities": [
+[
+"Philadelphia, PA",
+1603797
+],
+[
+"Camden, NJ",
+71791
+],
+[
+"Wilmington, DE",
+70898
+],
+[
+"Norristown, PA",
+35748
+],
+[
+"Chester, PA",
+32605
+],
+[
+"Newark, DE",
+30601
+],
+[
+"Pottstown, PA",
+23433
+],
+[
+"Middletown, DE",
+23192
+]
+]
+},
+"38060": {
+"title": "Phoenix–Mesa–Chandler, AZ",
+"pop": 4845832,
+"km2": 37733,
+"cities": [
+[
+"Phoenix, AZ",
+1608139
+],
+[
+"Mesa, AZ",
+504258
+],
+[
+"Chandler, AZ",
+275987
+],
+[
+"Gilbert, AZ",
+267918
+],
+[
+"Glendale, AZ",
+248325
+],
+[
+"Scottsdale, AZ",
+241361
+],
+[
+"Peoria, AZ",
+190985
+],
+[
+"Tempe, AZ",
+180587
+]
+]
+},
+"38300": {
+"title": "Pittsburgh, PA",
+"pop": 2457000,
+"km2": 14608,
+"cities": [
+[
+"Pittsburgh, PA",
+302971
+],
+[
+"Bethel Park, PA",
+33577
+],
+[
+"Monroeville, PA",
+28640
+],
+[
+"Plum, PA",
+27144
+],
+[
+"New Castle, PA",
+21926
+],
+[
+"Baldwin, PA",
+21510
+],
+[
+"Murrysville, PA",
+21006
+],
+[
+"West Mifflin, PA",
+19589
+]
+]
+},
+"38900": {
+"title": "Portland–Vancouver–Hillsboro, OR–WA",
+"pop": 2512859,
+"km2": 17320,
+"cities": [
+[
+"Portland, OR",
+652503
+],
+[
+"Vancouver, WA",
+190915
+],
+[
+"Gresham, OR",
+114247
+],
+[
+"Hillsboro, OR",
+106447
+],
+[
+"Beaverton, OR",
+97494
+],
+[
+"Tigard, OR",
+54539
+],
+[
+"Lake Oswego, OR",
+40731
+],
+[
+"Oregon City, OR",
+37572
+]
+]
+},
+"39300": {
+"title": "Providence–Warwick, RI–MA",
+"pop": 1676579,
+"km2": 4110,
+"cities": [
+[
+"Providence, RI",
+190934
+],
+[
+"New Bedford, MA",
+101079
+],
+[
+"Fall River, MA",
+94000
+],
+[
+"Cranston, RI",
+82934
+],
+[
+"Warwick, RI",
+82823
+],
+[
+"Pawtucket, RI",
+75604
+],
+[
+"Taunton, MA",
+59408
+],
+[
+"East Providence, RI",
+47139
+]
+]
+},
+"40140": {
+"title": "Riverside–San Bernardino–Ontario, CA",
+"pop": 4599839,
+"km2": 70648,
+"cities": [
+[
+"Riverside, CA",
+314998
+],
+[
+"San Bernardino, CA",
+222101
+],
+[
+"Moreno Valley, CA",
+208634
+],
+[
+"Fontana, CA",
+208393
+],
+[
+"Ontario, CA",
+175265
+],
+[
+"Rancho Cucamonga, CA",
+174453
+],
+[
+"Corona, CA",
+157136
+],
+[
+"Victorville, CA",
+134810
+]
+]
+},
+"40900": {
+"title": "Sacramento–Roseville–Folsom, CA",
+"pop": 2397382,
+"km2": 13191,
+"cities": [
+[
+"Sacramento, CA",
+524943
+],
+[
+"Elk Grove, CA",
+176124
+],
+[
+"Roseville, CA",
+147773
+],
+[
+"Citrus Heights, CA",
+87583
+],
+[
+"Folsom, CA",
+80454
+],
+[
+"Rancho Cordova, CA",
+79332
+],
+[
+"Rocklin, CA",
+71601
+],
+[
+"Davis, CA",
+66850
+]
+]
+},
+"41180": {
+"title": "St. Louis, MO–IL",
+"pop": 2820253,
+"km2": 20366,
+"cities": [
+[
+"St. Louis, MO",
+301578
+],
+[
+"O’Fallon, MO",
+91316
+],
+[
+"St. Charles, MO",
+70493
+],
+[
+"St. Peters, MO",
+57732
+],
+[
+"Florissant, MO",
+52533
+],
+[
+"Chesterfield, MO",
+49999
+],
+[
+"Wentzville, MO",
+44372
+],
+[
+"Belleville, IL",
+42404
+]
+]
+},
+"41700": {
+"title": "San Antonio–New Braunfels, TX",
+"pop": 2558143,
+"km2": 18941,
+"cities": [
+[
+"San Antonio, TX",
+1434625
+],
+[
+"New Braunfels, TX",
+90403
+],
+[
+"Schertz, TX",
+42002
+],
+[
+"Cibolo, TX",
+32276
+],
+[
+"Seguin, TX",
+29433
+],
+[
+"Converse, TX",
+27466
+],
+[
+"Universal City, TX",
+19720
+],
+[
+"Boerne, TX",
+17850
+]
+]
+},
+"41740": {
+"title": "San Diego–Chula Vista–Carlsbad, CA",
+"pop": 3298634,
+"km2": 10905,
+"cities": [
+[
+"San Diego, CA",
+1386932
+],
+[
+"Chula Vista, CA",
+275487
+],
+[
+"Oceanside, CA",
+174068
+],
+[
+"Escondido, CA",
+151038
+],
+[
+"Carlsbad, CA",
+114746
+],
+[
+"El Cajon, CA",
+106215
+],
+[
+"Vista, CA",
+98381
+],
+[
+"San Marcos, CA",
+94833
+]
+]
+},
+"41860": {
+"title": "San Francisco–Oakland–Fremont, CA",
+"pop": 4749008,
+"km2": 6397,
+"cities": [
+[
+"San Francisco, CA",
+873965
+],
+[
+"Oakland, CA",
+440646
+],
+[
+"Fremont, CA",
+230504
+],
+[
+"Hayward, CA",
+162954
+],
+[
+"Concord, CA",
+125410
+],
+[
+"Berkeley, CA",
+124321
+],
+[
+"Richmond, CA",
+116448
+],
+[
+"Antioch, CA",
+115291
+]
+]
+},
+"41940": {
+"title": "San Jose–Sunnyvale–Santa Clara, CA",
+"pop": 2000468,
+"km2": 6940,
+"cities": [
+[
+"San Jose, CA",
+1013240
+],
+[
+"Sunnyvale, CA",
+155805
+],
+[
+"Santa Clara, CA",
+127647
+],
+[
+"Mountain View, CA",
+82376
+],
+[
+"Milpitas, CA",
+80273
+],
+[
+"Palo Alto, CA",
+68572
+],
+[
+"Cupertino, CA",
+60381
+],
+[
+"Gilroy, CA",
+59520
+]
+]
+},
+"42660": {
+"title": "Seattle–Tacoma–Bellevue, WA",
+"pop": 4018762,
+"km2": 15204,
+"cities": [
+[
+"Seattle, WA",
+737015
+],
+[
+"Tacoma, WA",
+219346
+],
+[
+"Bellevue, WA",
+151854
+],
+[
+"Kent, WA",
+136588
+],
+[
+"Everett, WA",
+110629
+],
+[
+"Renton, WA",
+106785
+],
+[
+"Federal Way, WA",
+101030
+],
+[
+"Kirkland, WA",
+92175
+]
+]
+},
+"45300": {
+"title": "Tampa–St. Petersburg–Clearwater, FL",
+"pop": 3175275,
+"km2": 6516,
+"cities": [
+[
+"Tampa, FL",
+384959
+],
+[
+"St. Petersburg, FL",
+258308
+],
+[
+"Clearwater, FL",
+117292
+],
+[
+"Largo, FL",
+82485
+],
+[
+"Pinellas Park, FL",
+53093
+],
+[
+"Plant City, FL",
+39764
+],
+[
+"Dunedin, FL",
+36068
+],
+[
+"Temple Terrace, FL",
+26690
+]
+]
+},
+"47260": {
+"title": "Virginia Beach–Chesapeake–Norfolk, VA–NC",
+"pop": 1780059,
+"km2": 8293,
+"cities": [
+[
+"Virginia Beach, VA",
+459470
+],
+[
+"Chesapeake, VA",
+249422
+],
+[
+"Norfolk, VA",
+238005
+],
+[
+"Newport News, VA",
+186247
+],
+[
+"Hampton, VA",
+137148
+],
+[
+"Portsmouth, VA",
+97915
+],
+[
+"Suffolk, VA",
+94324
+],
+[
+"Williamsburg, VA",
+15425
+]
+]
+},
+"47900": {
+"title": "Washington–Arlington–Alexandria, DC–VA–MD–WV",
+"pop": 6278542,
+"km2": 15629,
+"cities": [
+[
+"Washington, DC",
+689545
+],
+[
+"Arlington, VA",
+238643
+],
+[
+"Alexandria, VA",
+159467
+],
+[
+"Frederick, MD",
+78171
+],
+[
+"Gaithersburg, MD",
+69657
+],
+[
+"Rockville, MD",
+67117
+],
+[
+"Bowie, MD",
+58329
+],
+[
+"Leesburg, VA",
+48250
+]
+]
+}
+}

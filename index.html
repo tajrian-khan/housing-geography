@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Geography of New Housing in American Cities</title>
+<meta name="claude:search" content="Interactive census tract maps of housing in large US metros. Pick a metro, then one of three maps: housing units per square km in 2000, and housing units added per developed square km in 2000–10 and 2010–20. Every metro uses the same color scales and distance scale. White page, light red shading, pale blue water, zoom and pan.">
+<!-- Written by AI -->
+<style>
+:root{color-scheme:light;--ink:#1a1a1a;--soft:#5c5c5c;--line:#c9c9c9;--bar:220px}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff !important}
+body{margin:0;color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+sup{font-size:.65em;line-height:0}
+main{max-width:1500px;margin:0 auto;padding:48px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) max(var(--bar) + 16px,268px);grid-template-rows:auto auto 1fr;column-gap:32px}
+header{grid-column:1/-1;margin-bottom:14px}
+section{grid-row:2/4}
+h1{font-size:23px;line-height:1.2;margin:0}
+button{font:inherit;color:var(--ink);background:#fff;border:1px solid #8a8a8a;cursor:pointer;display:grid;place-items:center;padding:0}
+select{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:4px;height:36px;padding:0 10px;width:max(var(--bar) + 16px,268px)}
+#pick{display:grid;gap:10px}
+#map{position:relative;aspect-ratio:3/2;overflow:hidden;background:#dce9f2}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#names{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none}
+#names span{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;line-height:1.15;color:#fff;font-weight:500;-webkit-text-stroke:2px rgba(25,25,25,.8);paint-order:stroke fill;text-shadow:0 0 3px rgba(0,0,0,.45)}
+#names .t0{font-size:16px;font-weight:600}
+#names .t1{font-size:12.5px}
+#names .t2{font-size:10.5px}
+#names .t1::after,#names .t2::after{content:"";position:absolute;left:50%;bottom:-4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(25,25,25,.8)}
+#names .t2::after{width:3px;height:3px;margin-left:-1.5px;bottom:-3.5px}
+.zoom{position:absolute;top:10px;right:10px;display:grid;gap:6px}
+.zoom button{width:36px;height:36px;border-radius:4px;border-color:var(--line);font-size:20px;line-height:1}
+:focus-visible{outline:2px solid #a50f15;outline-offset:2px}
+aside{grid-column:2;padding-top:20px;font-size:13px}
+.lab{margin:0 0 8px;font-size:13px}
+.bar{width:var(--bar);height:12px;display:flex}
+.bar i{flex:1}
+.ticks{position:relative;width:var(--bar);height:22px;font-size:11.5px;margin:3px 0 30px}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#dist .ticks span:first-child{transform:none}
+#dist .ticks span:last-child{transform:translateX(-100%)}
+#chip{margin:-14px 0 28px}
+#chip[hidden]{display:none}
+.key{display:grid;grid-template-columns:28px 1fr;gap:8px 10px;align-items:center;font-size:12.5px}
+.key i{height:12px}
+table{width:max(var(--bar) + 16px,268px);margin-top:24px;border-collapse:collapse;white-space:nowrap;font-size:12px;line-height:1.3;font-variant-numeric:tabular-nums}
+td,th{padding:3px 0;text-align:left;vertical-align:top;font-weight:400}
+th{font-weight:600}
+td span{color:#767676;margin-right:4px}
+tr>:last-child{text-align:right;padding-left:6px}
+.rule{width:var(--bar);height:8px;border:1px solid var(--ink);border-top:0}
+@media(max-width:1180px){.ticks{font-size:9px}}
+@media(max-width:1060px){.ticks{font-size:11.5px}main{display:block;padding:28px 16px 16px}header{margin-bottom:12px}select{width:100%;height:44px;font-size:16px}#pick{margin-bottom:14px}aside{padding-top:0}h1{font-size:20px}aside{margin-top:28px}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="name"></h1></header>
+  <div id="pick"><select id="metro" aria-label="Metro"></select><select id="panel" aria-label="Map"></select></div>
+  <section>
+    <div id="map"><canvas id="c" role="img" tabindex="0"></canvas><div id="names" aria-hidden="true"></div>
+      <div class="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div></div>
+  </section>
+  <aside>
+    <p class="lab" id="scale"></p>
+    <div class="bar" id="colors"></div><div class="ticks" id="breaks"></div>
+    <div id="chip" class="key"><i style="background:#fff;border:1px solid #a8705f"></i><span>Lost units</span></div>
+    <div id="dist"><p class="lab">Distance</p><div class="rule"></div><div class="ticks"><span style="left:0">0</span><span style="left:100%" id="km"></span></div></div>
+    <div class="key"><i style="border:1.7px solid #262626"></i><span>City limits</span><i style="background:#e8e8e8"></i><span>Non-residential tracts</span></div>
+    <table id="stats"></table>
+  </aside>
+</main>
+<script>
+{
+// The same color scales and the same distance scale for every metro
+const DENSITY = {label: "Units per km²", breaks: [0, 100, 300, 700, 1500, 5000, 50000],
+  colors: ["#fff2ec", "#fdd5c6", "#faae99", "#ee8370", "#d65a4a", "#a8362a"]};
+const ADDED = {label: "Net units per developed km²", breaks: [0, 100, 300, 1000, 3000, 20000], chip: true,
+  colors: ["#fff2ec", "#fcc9b8", "#f49580", "#d95f4f", "#a8362a"]};
+const LOST = "#fff", NONRES = "#e8e8e8";
+// Net units added per developed sq km; null = lost more than 10% of units. Smaller losses, and tracts under 100 units at both ends, count as no change
+const added = (a, b, km2) => Math.max(a, b) < 100 || !km2 ? 0 : b < 0.9 * a ? null : Math.max(0, b - a) / km2;
+const VIEW_KM = 400, BAR_SHARE = 0.25, KM = 1000, START_ZOOM = 4, MAX_ZOOM = 20;  // distance bar: 100 km zoomed out, 25 km at the start, 5 km zoomed in
+const PANELS = [
+  {title: "Housing density, 2000", scale: DENSITY, v: p => p.hu00 / p.km2},
+  {title: "New housing, 2000–10", scale: ADDED, v: p => added(p.hu00, p.hu10, p.dkm01)},
+  {title: "New housing, 2010–20", scale: ADDED, v: p => added(p.hu10, p.hu20, p.dkm11)}
+];
+const $ = id => document.getElementById(id), canvas = $("c"), ctx = canvas.getContext("2d");
+let list = [], metro = null, panel = 0, k = 1, x = 0, y = 0;  // k = zoom, (x, y) = view center in meters
+const cfg = {view: VIEW_KM};
+
+function legend() {
+  $("chip").hidden = !PANELS[panel].scale.chip;
+  const {label, breaks, colors} = PANELS[panel].scale;
+  const text = v => v.toLocaleString("en-US");
+  $("scale").innerHTML = label.replace("²", "<sup>2</sup>");
+  $("colors").innerHTML = colors.map(c => `<i style="background:${c}"></i>`).join("");
+  $("breaks").innerHTML = breaks.map((b, i) => `<span style="left:${100 * i / colors.length}%">${text(b)}</span>`).join("");
+}
+const binOf = v => { return PANELS[panel].scale.breaks.slice(1, -1).filter(b => v >= b).length; };
+
+// TopoJSON object -> [{path, properties}]
+function decode(topo) {
+  const {scale: s, translate: t} = topo.transform;
+  const arcs = topo.arcs.map(a => { let i = 0, j = 0; return a.map(d => [(i += d[0]) * s[0] + t[0], -((j += d[1]) * s[1] + t[1])]); });
+  const ring = (path, ids) => { let first = true;
+    for (const id of ids) { const a = id < 0 ? arcs[~id].slice().reverse() : arcs[id];
+      a.forEach((p, i) => { if (first) { path.moveTo(...p); first = false; } else if (i) path.lineTo(...p); }); }
+    path.closePath(); };
+  return Object.values(topo.objects)[0].geometries.filter(g => g.arcs).map(g => {
+    const path = new Path2D();
+    (g.type === "Polygon" ? [g.arcs] : g.arcs).forEach(poly => poly.forEach(r => ring(path, r)));
+    return {path, p: g.properties};
+  });
+}
+
+let queued = false;
+const draw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } };
+function paint() {
+  const w = canvas.clientWidth, h = canvas.clientHeight, dpr = window.devicePixelRatio || 1;
+  if (!w || !metro) return;
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+  const base = w / (cfg.view * KM), s = base * k;                       // px per meter
+  const mx = Math.max(0, (cfg.view * KM - w / s) / 2), my = Math.max(0, (cfg.view * KM / 1.5 - h / s) / 2);
+  x = Math.min(mx, Math.max(-mx, x)); y = Math.min(my, Math.max(-my, y));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = "#dce9f2"; ctx.fillRect(0, 0, w, h);
+  const place = () => ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (w / 2 - x * s), dpr * (h / 2 - y * s));
+  place();
+  const value = PANELS[panel].v, colors = PANELS[panel].scale.colors;
+  ctx.fillStyle = "#fff";
+  for (const {path} of metro.outside) ctx.fill(path, "evenodd");
+  ctx.lineWidth = 0.6 / s;
+  for (const {path, p} of metro.tracts) {                               // same-color stroke closes hairline gaps
+    const v = value(p);
+    ctx.fillStyle = ctx.strokeStyle = p.nonres ? NONRES : v === null ? LOST : colors[binOf(v)];
+    ctx.fill(path); ctx.stroke(path);
+  }
+  ctx.fillStyle = "#dce9f2";
+  for (const {path} of metro.water) ctx.fill(path, "evenodd");
+  ctx.lineWidth = Math.min(0.6, 0.2 + 0.1 * k) / s;
+  for (const {path, p} of metro.tracts) {  // fainter on small tracts, so borders do not darken dense areas
+    ctx.globalAlpha = Math.min(1, Math.max(0.25, Math.sqrt(p.km2) * KM * s / 25));
+    ctx.strokeStyle = "#a8705f"; ctx.stroke(path); }
+  ctx.globalAlpha = 1;
+  ctx.lineJoin = "round";                                             // city limits: dark line on a soft white edge
+  for (const [color, width] of [["rgba(255,255,255,.7)", 3.6], ["#262626", 1.7]]) {
+    ctx.strokeStyle = color; ctx.lineWidth = width * Math.min(1, 0.55 + 0.12 * k) / s;
+    for (const {path} of metro.city) ctx.stroke(path);
+  }
+  labels(w, h, s, dpr);
+  $("km").textContent = (+(BAR_SHARE * cfg.view / k * (w < 600 ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) / (BAR_SHARE * w) : 1)).toPrecision(3)) + " km";
+  $("in").disabled = k >= MAX_ZOOM; $("out").disabled = k <= 1;
+}
+
+// City names in three tiers: the main city, the cities in the table, then others of more than 50,000.
+// Larger places go first, and a name is skipped when it would crowd one already drawn
+// They are page text on top of the canvas, so they stay sharp at any screen resolution
+function names() {
+  const all = metro.labels.map(a => { const e = document.createElement("span"); e.textContent = a.n; e.className = "t" + a.tier; return e; });
+  $("names").replaceChildren(...all);
+  metro.labels.forEach((a, i) => { a.e = all[i]; a.w = all[i].offsetWidth / 2; a.h = all[i].offsetHeight; });
+}
+function labels(w, h, s, dpr) {
+  const used = [], padX = 7, padY = 5, snap = v => Math.round(v * dpr) / dpr;
+  for (const tier of [0, 1, 2]) for (const a of metro.labels) {
+    if (a.tier !== tier) continue;
+    const px = w / 2 + (a.x - x) * s, py = h / 2 + (-a.y - y) * s, top = tier ? py - a.h - 2 : py - a.h / 2;
+    const b = [px - a.w, top, px + a.w, tier ? py + 3 : top + a.h];
+    const fits = used.length < (k < 2 ? 15 : 61) && b[0] >= 6 && b[2] <= w - 6 && b[1] >= 6 && b[3] <= h - 6 && !(b[2] > w - 52 && b[1] < 96)
+      && !used.some(u => b[0] < u[2] + padX && b[2] > u[0] - padX && b[1] < u[3] + padY && b[3] > u[1] - padY);
+    a.e.style.visibility = fits ? "visible" : "hidden";
+    if (!fits) continue;
+    used.push(b);
+    a.e.style.transform = `translate(${snap(b[0])}px,${snap(top)}px)`;
+  }
+}
+
+function show(i) {
+  panel = Math.max(0, Math.min(PANELS.length - 1, i));
+  $("panel").value = panel;
+  canvas.setAttribute("aria-label", `Tract map of ${metro ? metro.name : ""}: ${PANELS[panel].title}`);
+  legend(); draw();
+}
+let latest;
+async function load(slug) {
+  latest = slug;
+  const d = await (await fetch(`data/${slug}.json`)).json();
+  if (slug !== latest) return;  // another metro was picked while this one loaded
+  metro = {...d, tracts: decode(d.tracts), water: decode(d.water), city: decode(d.city), outside: decode(d.outside)};
+  $("metro").value = slug;
+  const m = list.find(m => m.slug === slug), num = n => n.toLocaleString("en-US"), row = (table, tag, ...cells) => {
+    const r = $(table).insertRow(); for (const t of cells) r.appendChild(document.createElement(tag)).textContent = t; };
+  $("name").textContent = m.title;
+  const big = new Set(m.cities.map(([c]) => c.replace(/, ..$/, "")));
+  metro.labels.forEach((a, i) => { a.n = a.n.replace("'", "’"); a.tier = i === 0 ? 0 : big.has(a.n) || a.n.includes(", ") ? 1 : 2; });
+  names();
+  $("stats").replaceChildren(); row("stats", "th", "Summary Statistics", "");
+  row("stats", "td", "Metro population (2020)", num(m.pop));
+  row("stats", "td", "City population (2020)", num(m.cities.find(([c]) => c.startsWith(m.name + ","))[1]));
+  row("stats", "td", "Land area (sq km)", num(m.km2));
+  [["2000", m.hu00], ["2010", m.hu10, m.hu00], ["2020", m.hu20, m.hu10]].forEach(([year, n, before]) => {
+    row("stats", "td", `Housing units (${year})`, num(n));
+    if (!before) return;
+    const change = Math.round(100 * (n / before - 1)), pct = document.createElement("span");
+    pct.textContent = `(${Math.abs(change)}% ${change < 0 ? "↓" : "↑"}) `;
+    $("stats").rows[$("stats").rows.length - 1].cells[1].prepend(pct); });
+  k = START_ZOOM; x = d.labels[0].x; y = -d.labels[0].y; show(panel);
+}
+function zoom(f, cx = canvas.clientWidth / 2, cy = canvas.clientHeight / 2) {
+  const s0 = canvas.clientWidth / (cfg.view * KM) * k, k1 = Math.min(MAX_ZOOM, Math.max(1, k * f)), s1 = s0 * k1 / k;
+  const dx = cx - canvas.clientWidth / 2, dy = cy - canvas.clientHeight / 2;
+  x += dx / s0 - dx / s1; y += dy / s0 - dy / s1; k = k1; draw();
+}
+
+canvas.addEventListener("wheel", e => { const out = e.deltaY > 0; if (out && k <= 1) return; e.preventDefault();
+  const r = canvas.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+canvas.addEventListener("dblclick", e => { const r = canvas.getBoundingClientRect(); zoom(2, e.clientX - r.left, e.clientY - r.top); });
+const fingers = new Map();
+canvas.addEventListener("pointerdown", e => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, e); });
+canvas.addEventListener("pointermove", e => {
+  const was = fingers.get(e.pointerId); if (!was) return;
+  const s = canvas.clientWidth / (cfg.view * KM) * k, other = [...fingers.values()].find(f => f.pointerId !== e.pointerId);
+  if (other) { const r = canvas.getBoundingClientRect(), d = p => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY);
+    zoom(d(e) / Math.max(1, d(was)), (e.clientX + other.clientX) / 2 - r.left, (e.clientY + other.clientY) / 2 - r.top); }
+  else { x -= (e.clientX - was.clientX) / s; y -= (e.clientY - was.clientY) / s; draw(); }
+  fingers.set(e.pointerId, e);
+});
+for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, e => fingers.delete(e.pointerId));
+$("in").onclick = () => zoom(2); $("out").onclick = () => zoom(0.5);
+PANELS.forEach((p, i) => $("panel").add(new Option(p.title, i)));
+$("panel").onchange = e => show(+e.target.value);
+addEventListener("keydown", e => { if (e.target.tagName === "SELECT") return;  // arrow keys there change the menu
+  if (e.key === "ArrowLeft") show(panel - 1); if (e.key === "ArrowRight") show(panel + 1); });
+
+const size = new ResizeObserver(() => { const w = canvas.clientWidth;
+  document.documentElement.style.setProperty("--bar", (w < 600 ? 220 : w * BAR_SHARE) + "px"); draw(); });
+size.observe(canvas);
+(async () => {
+  list = await (await fetch("data/index.json")).json();
+  for (const m of list) $("metro").add(new Option(m.name, m.slug));
+  $("metro").onchange = e => load(e.target.value);
+  const route = () => load(list.some(m => "#" + m.slug === location.hash) ? location.hash.slice(1) : list[0].slug);
+  addEventListener("hashchange", route);
+  await route();
+  window.maps = {panels: PANELS, cfg, legend, show, zoom, draw};
+})();
+}
+</script>
+</body>
+</html>
